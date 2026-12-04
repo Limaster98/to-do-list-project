@@ -33,6 +33,7 @@ def add_task(type_task):
         status_task = request.form.get('status')
         description_task = request.form.get('description').strip()
 
+        if status_task and description_task and status_task in ['todo', 'progress','complete']:
             task = Tasks(user_id=current_user.id, status=status_task, description=description_task)
             db.session.add(task)
             db.session.commit()
