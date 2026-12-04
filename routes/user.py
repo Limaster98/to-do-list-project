@@ -11,8 +11,8 @@ def login():
     if current_user.is_authenticated:
         return redirect(url_for('dashboard.home'))
     if request.method == 'POST':
-        username = request.form['username']
-        password = request.form['password']
+        username = request.form.get('username', '')
+        password = request.form.get('password', '')
 
         if not username:
             flash('Nome de usuário inválido!', 'danger')
