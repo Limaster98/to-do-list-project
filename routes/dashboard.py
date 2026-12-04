@@ -80,6 +80,8 @@ def update_task(task_id, new_type_task):
             new_status_task = "progress"
         case 2:
             new_status_task = "complete"
+        case _:
+            return redirect(url_for('dashboard.home'))     
 
     task.status = new_status_task
     db.session.commit()
