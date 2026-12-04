@@ -26,11 +26,13 @@ def home():
 @dashboard_routes.route("/task_add/type_<int:type_task>", methods=["POST","GET"])
 @login_required
 def add_task(type_task):
-    if request.method == 'POST':
-        status_task = request.form['status']
-        description_task = request.form['description']
+    if type_task <= 0 and type_task >= 2:
+            return redirect(url_for('dashboard.home'))
 
-        if status_task and description_task:
+    if request.method == 'POST':
+        status_task = request.form.get('status')
+        description_task = request.form.get('description').strip()
+
             task = Tasks(user_id=current_user.id, status=status_task, description=description_task)
             db.session.add(task)
             db.session.commit()
