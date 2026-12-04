@@ -56,11 +56,13 @@ def edit_task(task_id):
 
         if new_status_task == task.status and new_description_task == task.description:
             flash('Dados não alterados','danger')
-        elif new_status_task and new_description_task:
+        elif new_status_task and new_description_task and new_status_task in ['todo', 'progress', 'complete']:
             task.status = new_status_task
             task.description = new_description_task
             db.session.commit()
             return redirect(url_for('dashboard.home'))
+        else:
+            flash('Campo inválido !','danger')
 
     return render_template("edit_task.html", task=task)
 
