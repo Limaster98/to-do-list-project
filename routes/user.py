@@ -37,10 +37,10 @@ def register():
         username = request.form['username']
         password = request.form['password']
 
-        if not username:
+        if not username or ' ' in username:
             flash('Nome de usuário inválido!', 'danger')
             return render_template('register.html')
-        elif not password:
+        elif not password or ' ' in password:
             flash('Senha inválida!', 'danger')
             return render_template('register.html')
 
