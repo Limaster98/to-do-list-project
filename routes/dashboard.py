@@ -31,7 +31,7 @@ def add_task(type_task):
 
     if request.method == 'POST':
         status_task = request.form.get('status')
-        description_task = request.form.get('description').strip()
+        description_task = request.form.get('description','').strip()
 
         if status_task and description_task and status_task in ['todo', 'progress','complete']:
             task = Tasks(user_id=current_user.id, status=status_task, description=description_task)
@@ -52,7 +52,7 @@ def edit_task(task_id):
 
     if request.method == 'POST':
         new_status_task = request.form.get('status')
-        new_description_task = request.form.get('description').strip()
+        new_description_task = request.form.get('description','').strip()
 
         if new_status_task == task.status and new_description_task == task.description:
             flash('Dados não alterados','danger')
