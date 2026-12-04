@@ -33,6 +33,8 @@ def login():
 
 @user_route.route("/register", methods=["POST","GET"])
 def register():
+    if current_user.is_authenticated:
+        return redirect(url_for('dashboard.home'))
     if request.method == 'POST':
         username = request.form['username']
         password = request.form['password']
