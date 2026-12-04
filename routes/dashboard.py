@@ -1,4 +1,4 @@
-from flask import render_template, request, redirect, url_for, Blueprint
+from flask import render_template, request, redirect, url_for, Blueprint, flash
 from extensions import db
 from flask_login import login_required, current_user
 from models import Tasks
@@ -26,8 +26,8 @@ def home():
 @dashboard_routes.route("/task_add/type_<int:type_task>", methods=["POST","GET"])
 @login_required
 def add_task(type_task):
-    if type_task <= 0 and type_task >= 2:
-            return redirect(url_for('dashboard.home'))
+    if type_task < 0 or type_task > 2:
+        return redirect(url_for('dashboard.home'))
 
     if request.method == 'POST':
         status_task = request.form.get('status')
@@ -38,6 +38,8 @@ def add_task(type_task):
             db.session.add(task)
             db.session.commit()
             return redirect(url_for('dashboard.home'))
+        else:
+            flash('Campo inválido !','danger')     
 
     return render_template("add_task.html", type_task=type_task)
 
@@ -50,9 +52,11 @@ def edit_task(task_id):
 
     if request.method == 'POST':
         new_status_task = request.form.get('status')
-        new_description_task = request.form.get('description')
+        new_description_task = request.form.get('description').strip()
 
-        if new_status_task and new_description_task:
+        if new_status_task == task.status and new_description_task == task.description:
+            flash('Dados não alterados','danger')
+        elif new_status_task and new_description_task:
             task.status = new_status_task
             task.description = new_description_task
             db.session.commit()
@@ -84,6 +88,7 @@ def update_task(task_id, new_type_task):
         case 2:
             new_status_task = "complete"
         case _:
+            flash('Tipo de tarefa inválida','danger')
             return redirect(url_for('dashboard.home'))     
 
     task.status = new_status_task
