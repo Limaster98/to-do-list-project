@@ -13,7 +13,7 @@
 
     {% with messages = get_flashed_messages(with_categories=true) %}
         {% if messages %}
-            <div class="w-25 mx-auto pt-5">
+            <div class="mx-auto pt-5" style="max-width: 750px; width: 95%;">
             {% for category, message in messages %}
                 <div class="alert alert-{{ category }} text-center py-2" role="alert">
                     {{ message }}
@@ -24,7 +24,7 @@
         {% endwith %}
 
     <div class="bg-white container border border-primary rounded-5 mt-5 d-flex flex-column justify-content-center"
-        style="width: 45%; min-height: 300px;">
+        style="max-width: 750px; width: 95%; min-height: 300px;">
 
         {% block content %}{% endblock %}
     </div>
