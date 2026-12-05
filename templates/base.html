@@ -10,20 +10,21 @@
 </head>
 
 <body class="bg-primary bg-opacity-10">
-    <div class="bg-white container border border-primary rounded-5 mt-5 d-flex flex-column justify-content-center"
-        style="width: 45%; min-height: 300px;">
 
-        {% with messages = get_flashed_messages(with_categories=true) %}
+    {% with messages = get_flashed_messages(with_categories=true) %}
         {% if messages %}
-        <div class="px-4 pt-3">
+            <div class="w-25 mx-auto pt-5">
             {% for category, message in messages %}
-            <div class="alert alert-{{ category }} text-center py-2" role="alert">
-                {{ message }}
-            </div>
+                <div class="alert alert-{{ category }} text-center py-2" role="alert">
+                    {{ message }}
+                </div>
             {% endfor %}
         </div>
         {% endif %}
         {% endwith %}
+
+    <div class="bg-white container border border-primary rounded-5 mt-5 d-flex flex-column justify-content-center"
+        style="width: 45%; min-height: 300px;">
 
         {% block content %}{% endblock %}
     </div>
