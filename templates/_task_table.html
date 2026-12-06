@@ -1,5 +1,5 @@
 <div class="border border-primary rounded-3 overflow-hidden w-100 px-2 mb-4">
-    <table class="table mb-2">
+    <table class="table mb-2 w-100" style="table-layout: fixed;">
         <thead>
             <tr>
                 <th>
@@ -11,9 +11,10 @@
             {% if tasks %}
             {% for task in tasks %}
             <tr>
-                <th class="ps-5">
-                    - {{ task.description }}
-                    <div class="float-end d-inline-flex align-items-center">
+                <td class="ps-4">
+                    <div class="d-flex justify-content-between align-items-center gap-3">
+                        <span class="text-break" style="min-width: 0; overflow-wrap: anywhere;">- {{ task.description }}</span>
+                        <div class="d-inline-flex align-items-center flex-shrink-0">
                         {% if type_task == 0 %}
                             <a class="text-decoration-none text-success mx-2"
                             href="{{ url_for('dashboard.update_task', task_id=task.id, new_type_task=1) }}">
@@ -55,15 +56,16 @@
                                 X</button>
                         </form>
                     </div>
-                </th>
+                    </div>
+                </td>
             </tr>
             {% endfor %}
             {% endif %}
             <tr>
-                <th class="ps-5" style="border: none;">
+                <td class="ps-4" style="border: none;">
                     <a href="{{ url_for('dashboard.add_task', type_task=type_task) }}" 
                     class="btn btn-success btn-sm mt-2">Adicionar tarefa</a>
-                </th>
+                </td>
             </tr>
         </tbody>
     </table>
