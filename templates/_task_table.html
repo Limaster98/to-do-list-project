@@ -16,32 +16,48 @@
                         <span class="text-break" style="min-width: 0; overflow-wrap: anywhere;">- {{ task.description }}</span>
                         <div class="d-inline-flex align-items-center flex-shrink-0">
                         {% if type_task == 0 %}
-                            <a class="text-decoration-none text-success mx-2"
-                            href="{{ url_for('dashboard.update_task', task_id=task.id, new_type_task=1) }}">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-arrow-down" viewBox="0 0 16 16">
-                                <path fill-rule="evenodd" d="M8 1a.5.5 0 0 1 .5.5v11.793l3.146-3.147a.5.5 0 0 1 .708.708l-4 4a.5.5 0 0 1-.708 0l-4-4a.5.5 0 0 1 .708-.708L7.5 13.293V1.5A.5.5 0 0 1 8 1"/>
-                                </svg>
-                            Iniciar</a>
+                            <form action="{{ url_for('dashboard.update_task', task_id=task.id, new_type_task=1) }}" method="POST"
+                                class="d-inline mx-2">
+                                <button type="submit"
+                                    class="btn btn-link p-0 text-success text-decoration-none border-0 d-inline-flex align-items-center gap-1">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-arrow-down" viewBox="0 0 16 16">
+                                    <path fill-rule="evenodd" d="M8 1a.5.5 0 0 1 .5.5v11.793l3.146-3.147a.5.5 0 0 1 .708.708l-4 4a.5.5 0 0 1-.708 0l-4-4a.5.5 0 0 1 .708-.708L7.5 13.293V1.5A.5.5 0 0 1 8 1"/>
+                                    </svg>
+                                    Iniciar
+                                </button>
+                            </form>
                         {% elif type_task == 1 %}
-                            <a class="text-decoration-none text-success mx-2"
-                                href="{{ url_for('dashboard.update_task', task_id=task.id, new_type_task=2) }}">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-arrow-down" viewBox="0 0 16 16">
-                                <path fill-rule="evenodd" d="M8 1a.5.5 0 0 1 .5.5v11.793l3.146-3.147a.5.5 0 0 1 .708.708l-4 4a.5.5 0 0 1-.708 0l-4-4a.5.5 0 0 1 .708-.708L7.5 13.293V1.5A.5.5 0 0 1 8 1"/>
-                                </svg>
-                            Concluir</a>
-                            <a class="text-decoration-none text-success mx-2"
-                                href="{{ url_for('dashboard.update_task', task_id=task.id, new_type_task=0) }}">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-arrow-up" viewBox="0 0 16 16">
-                                <path fill-rule="evenodd" d="M8 15a.5.5 0 0 0 .5-.5V2.707l3.146 3.147a.5.5 0 0 0 .708-.708l-4-4a.5.5 0 0 0-.708 0l-4 4a.5.5 0 1 0 .708.708L7.5 2.707V14.5a.5.5 0 0 0 .5.5"/>
-                                </svg>
-                            Retornar</a>
+                            <form action="{{ url_for('dashboard.update_task', task_id=task.id, new_type_task=2) }}" method="POST"
+                                class="d-inline mx-2">
+                                <button type="submit"
+                                    class="btn btn-link p-0 text-success text-decoration-none border-0 d-inline-flex align-items-center gap-1">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-arrow-down" viewBox="0 0 16 16">
+                                    <path fill-rule="evenodd" d="M8 1a.5.5 0 0 1 .5.5v11.793l3.146-3.147a.5.5 0 0 1 .708.708l-4 4a.5.5 0 0 1-.708 0l-4-4a.5.5 0 0 1 .708-.708L7.5 13.293V1.5A.5.5 0 0 1 8 1"/>
+                                    </svg>
+                                        Concluir
+                                </button>
+                            </form>
+                            <form action="{{ url_for('dashboard.update_task', task_id=task.id, new_type_task=0) }}" method="POST"
+                                class="d-inline mx-2">
+                                <button type="submit"
+                                    class="btn btn-link p-0 text-success text-decoration-none border-0 d-inline-flex align-items-center gap-1">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-arrow-up" viewBox="0 0 16 16">
+                                    <path fill-rule="evenodd" d="M8 15a.5.5 0 0 0 .5-.5V2.707l3.146 3.147a.5.5 0 0 0 .708-.708l-4-4a.5.5 0 0 0-.708 0l-4 4a.5.5 0 1 0 .708.708L7.5 2.707V14.5a.5.5 0 0 0 .5.5"/>
+                                    </svg>
+                                    Retornar
+                                </button>
+                            </form>
                         {% else %}
-                            <a class="text-decoration-none text-success mx-2"
-                            href="{{ url_for('dashboard.update_task', task_id=task.id, new_type_task=1) }}">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-arrow-up" viewBox="0 0 16 16">
-                                <path fill-rule="evenodd" d="M8 15a.5.5 0 0 0 .5-.5V2.707l3.146 3.147a.5.5 0 0 0 .708-.708l-4-4a.5.5 0 0 0-.708 0l-4 4a.5.5 0 1 0 .708.708L7.5 2.707V14.5a.5.5 0 0 0 .5.5"/>
-                                </svg>
-                            Retornar</a>
+                            <form action="{{ url_for('dashboard.update_task', task_id=task.id, new_type_task=1) }}" method="POST"
+                                class="d-inline mx-2">
+                                <button type="submit"
+                                    class="btn btn-link p-0 text-success text-decoration-none border-0 d-inline-flex align-items-center gap-1">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-arrow-up" viewBox="0 0 16 16">
+                                    <path fill-rule="evenodd" d="M8 15a.5.5 0 0 0 .5-.5V2.707l3.146 3.147a.5.5 0 0 0 .708-.708l-4-4a.5.5 0 0 0-.708 0l-4 4a.5.5 0 1 0 .708.708L7.5 2.707V14.5a.5.5 0 0 0 .5.5"/>
+                                    </svg>
+                                    Retornar
+                                </button>
+                            </form>
                         {% endif %}
                         <a class="mx-2" href="{{ url_for('dashboard.edit_task', task_id=task.id) }}">
                             <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" fill="currentColor" class="bi bi-pencil-square" viewBox="0 0 16 16">

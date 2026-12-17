@@ -75,7 +75,7 @@ def delete_task(task_id):
         db.session.commit()
     return redirect(url_for('dashboard.home'))
 
-@dashboard_routes.route("/update_task/<int:task_id>/<int:new_type_task>", methods=["GET"])
+@dashboard_routes.route("/update_task/<int:task_id>/<int:new_type_task>", methods=["POST"])
 @login_required
 def update_task(task_id, new_type_task):
     task = db.session.query(Tasks).filter_by(id=task_id, user_id=current_user.id).first()
