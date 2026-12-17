@@ -40,7 +40,6 @@
                             {{ status_button(task.id, 2, 'Concluir', 'down') }}
                             {{ status_button(task.id, 0, 'Retornar', 'up') }}
                         {% else %}
-                                    </svg>
                             {{ status_button(task.id, 1, 'Retornar', 'up') }}
                         {% endif %}
                         <a class="mx-2" href="{{ url_for('dashboard.edit_task', task_id=task.id) }}">
