@@ -1,3 +1,8 @@
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
+
 from flask import Flask
 from extensions import db, login_manager
 from routes.home import home_route
@@ -6,8 +11,10 @@ from routes.dashboard import dashboard_routes
 import auth
 
 application = Flask(__name__)
-application.config['SECRET_KEY'] = "MINHA_CHAVE_140198"
-application.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///ecommerce.db'
+application.config['SECRET_KEY'] = os.getenv('SECRET_KEY', 'dev-secret-key')
+application.config['SQLALCHEMY_DATABASE_URI'] = os.getenv(
+    'DATABASE_URL', 'sqlite:///todo.db'
+)
 db.init_app(application)
 login_manager.init_app(application)
 
