@@ -8,18 +8,9 @@ dashboard_routes = Blueprint('dashboard', __name__, template_folder='templates')
 @dashboard_routes.route("/", methods=["POST","GET"])
 @login_required
 def home():
-    todo_tasks, progress_tasks, complete_tasks= [], [], []
-    all_tasks = current_user.tasks
-
-    if all_tasks:
-        for task in all_tasks:
-            match task.status:
-                case "todo":
-                    todo_tasks.append(task)
-                case "progress":
-                    progress_tasks.append(task)
-                case "complete":
-                    complete_tasks.append(task)
+    todo_tasks = db.session.query(Tasks).filter_by(user_id=current_user.id, status="todo")
+    progress_tasks = db.session.query(Tasks).filter_by(user_id=current_user.id, status="progress")
+    complete_tasks = db.session.query(Tasks).filter_by(user_id=current_user.id, status="complete")
 
     return render_template("dashboard.html", todo_tasks=todo_tasks, progress_tasks=progress_tasks, complete_tasks=complete_tasks, username=current_user.username)
 
